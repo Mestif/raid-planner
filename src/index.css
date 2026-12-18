@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .ui-control {
+    @apply h-9 w-full rounded-md border border-neutral-700 bg-neutral-950 px-2.5 text-xs text-gray-200 outline-none transition-colors placeholder:text-gray-700 focus:border-sky-500 disabled:cursor-default disabled:opacity-55;
+  }
+
+  .ui-icon-button {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-neutral-700 bg-neutral-950 text-gray-500 transition-colors hover:border-neutral-600 hover:bg-neutral-800 hover:text-gray-200 disabled:cursor-default disabled:opacity-45;
+  }
+
+  .ui-modal-close {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-neutral-800 hover:text-gray-200;
+  }
+
+  .ui-field-label {
+    @apply block h-3 truncate text-[10px] font-medium uppercase leading-3 text-gray-500;
+  }
+
+  .ui-field-help {
+    @apply block h-3 truncate text-[10px] normal-case leading-3 text-gray-600;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-background text-gray-100 antialiased;
+  overflow: hidden;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.6);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background-color: transparent;
+}

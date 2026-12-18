@@ -1,0 +1,27 @@
+[Unit]
+Description=WOW Raid Planner
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=wowplanner
+Group=wowplanner
+WorkingDirectory=/opt/wow-raid-planner
+Environment=NODE_ENV=production
+Environment=API_HOST=127.0.0.1
+Environment=API_PORT=3001
+Environment=TRUST_PROXY=1
+Environment=WOW_DATA_DIR=/var/lib/wow-raid-planner
+ExecStart=/usr/bin/node server/server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/wow-raid-planner
+
+[Install]
+WantedBy=multi-user.target
